@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Quick Check</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+    #quiz { display: block; }
+    #result { display: none; }
+    img { max-width: 80%; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <div id="quiz">
+    <h2>Quick Check 😁</h2>
+    <p>Enter your name: <input id="name"></p>
+    <p>Enter your age: <input id="age"></p>
+    <p>Place of birth: <input id="place"></p>
+    <p>Do you have a boyfriend/girlfriend? <input id="partner"></p>
+    <p>Solve this: 2 + 2 = <input id="math"></p>
+    <button onclick="checkAnswers()">Submit</button>
+  </div>
+
+  <div id="result">
+    <h1>LMFAOOooOO looollll 🤣🤣</h1>
+    <img src="IMG_7428.jpeg" alt="Prank Image">
+    <audio id="laugh" autoplay loop>
+      <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <script>
+    function checkAnswers() {
+      let name = document.getElementById("name").value;
+      let age = document.getElementById("age").value;
+      let place = document.getElementById("place").value;
+      let partner = document.getElementById("partner").value.toLowerCase();
+      let math = document.getElementById("math").value;
+
+      if (name && age && place && (partner=="yes" || partner=="no") && math=="4") {
+        document.getElementById("quiz").style.display = "none";
+        document.getElementById("result").style.display = "block";
+        document.getElementById("laugh").play();
+      } else {
+        alert("Bruh 🤨... Wrong answers, try again!");
+      }
+    }
+  </script>
+</body>
+</html>
